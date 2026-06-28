@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Factores en Salud Mental · GUÍA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  .footer-btn{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:12px;
+  background:var(--green);
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  transition:all .2s ease;
+  box-shadow:var(--shadow);
+}
+
+.footer-btn:hover{
+  transform:translateY(-2px);
+  opacity:.9;
+}
+  .site-footer{
+  text-align:center;
+  padding:30px 20px;
+  margin-top:50px;
+  border-top:1px solid var(--border);
+  color:var(--text-muted);
+  font-size:13px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#F0F4F8;--surface:#FFFFFF;--surface-2:#E8EEF4;--text:#1C2B3A;--text-muted:#5C6F7F;--text-faint:#8AA0B0;--border:#D6DDE5;--green:#0E7A5C;--green-bg:#E6F4F0;--green-border:#7FC9B5;--red:#C1440E;--red-bg:#FAF0EB;--red-border:#E8A080;--correct:#166534;--correct-bg:#DCFCE7;--correct-bd:#86EFAC;--wrong:#991B1B;--wrong-bg:#FEE2E2;--wrong-bd:#FCA5A5;--shadow:0 2px 12px rgba(28,43,58,.08);--radius:14px;--radius-sm:8px;--transition:0.2s ease;
+}
+[data-theme="dark"] {
+  --bg:#0F1923;--surface:#1A2533;--surface-2:#243040;--text:#E8EFF5;--text-muted:#8AA0B5;--text-faint:#5C7080;--border:#2A3A4D;--green:#34C88A;--green-bg:#0D2E22;--green-border:#1A6044;--red:#FF6B3D;--red-bg:#2E1510;--red-border:#7A3020;--correct:#4ADE80;--correct-bg:#052E16;--correct-bd:#166534;--wrong:#F87171;--wrong-bg:#450A0A;--wrong-bd:#991B1B;--shadow:0 2px 16px rgba(0,0,0,.35);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background var(--transition),color var(--transition);}
+.top-bar{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.5rem;height:56px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow);transition:background var(--transition),border-color var(--transition);}
+.top-bar-title{font-family:'DM Serif Display',serif;font-size:17px;color:var(--text);letter-spacing:.01em;}
+.top-bar-right{display:flex;align-items:center;gap:10px;}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;transition:background var(--transition),border-color var(--transition),transform .15s;}
+.theme-btn:hover{background:var(--border);transform:scale(1.08);}
+.score-pill{font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--surface-2);color:var(--text-muted);border:1px solid var(--border);letter-spacing:.03em;transition:background var(--transition);}
+.page{max-width:760px;margin:0 auto;padding:2rem 1.25rem 4rem;}
+.hero{text-align:center;padding:2.5rem 1rem 2rem;margin-bottom:2.5rem;}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint);margin-bottom:10px;}
+.hero-title{font-family:'DM Serif Display',serif;font-size:clamp(28px,5vw,40px);line-height:1.15;color:var(--text);margin-bottom:12px;}
+.hero-subtitle{font-size:14px;color:var(--text-muted);line-height:1.6;max-width:480px;margin:0 auto 1.5rem;}
+.hero-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.chip{font-size:11px;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid;letter-spacing:.04em;text-transform:uppercase;}
+.chip-green{background:var(--green-bg);color:var(--green);border-color:var(--green-border);}
+.chip-red{background:var(--red-bg);color:var(--red);border-color:var(--red-border);}
+.section-header{display:flex;align-items:center;gap:14px;margin-bottom:1.25rem;padding:1rem 1.25rem;border-radius:var(--radius);border:1px solid;}
+.section-header.green{background:var(--green-bg);border-color:var(--green-border);}
+.section-header.red{background:var(--red-bg);border-color:var(--red-border);}
+.section-icon{font-size:28px;flex-shrink:0;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;}
+.green .section-icon{background:var(--green);}
+.red .section-icon{background:var(--red);}
+.section-meta{flex:1;}
+.section-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px;}
+.green .section-label{color:var(--green);}
+.red .section-label{color:var(--red);}
+.section-name{font-family:'DM Serif Display',serif;font-size:22px;line-height:1.2;color:var(--text);}
+.section-count{font-size:12px;color:var(--text-muted);white-space:nowrap;align-self:flex-end;}
+.prog-wrap{margin-bottom:1.5rem;}
+.prog-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--text-faint);margin-bottom:6px;font-weight:500;}
+.prog-track{height:4px;background:var(--surface-2);border-radius:99px;overflow:hidden;border:1px solid var(--border);}
+.prog-fill{height:100%;border-radius:99px;transition:width .4s cubic-bezier(.4,0,.2,1);}
+.prog-fill.green{background:var(--green);}
+.prog-fill.red{background:var(--red);}
+.resume-banner{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1.5rem;flex-direction:column;gap:10px;box-shadow:var(--shadow);}
+.resume-banner.visible{display:flex;}
+.resume-top{display:flex;align-items:center;gap:10px;}
+.resume-icon{font-size:20px;}
+.resume-text{font-size:13.5px;font-weight:500;color:var(--text);flex:1;}
+.resume-sub{font-size:12px;color:var(--text-muted);}
+.resume-actions{display:flex;gap:8px;}
+.resume-btn{padding:7px 16px;border-radius:var(--radius-sm);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);transition:background var(--transition);}
+.resume-btn.primary{background:var(--text);color:var(--bg);border-color:var(--text);}
+.resume-btn.primary:hover{opacity:.85;}
+.resume-btn.ghost{background:transparent;color:var(--text-muted);}
+.resume-btn.ghost:hover{background:var(--surface-2);}
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem 1.75rem 1.5rem;box-shadow:var(--shadow);margin-bottom:1.5rem;transition:background var(--transition),border-color var(--transition);}
+.cat-badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:6px;border:1px solid;margin-bottom:14px;}
+.cat-badge.green{background:var(--green-bg);color:var(--green);border-color:var(--green-border);}
+.cat-badge.red{background:var(--red-bg);color:var(--red);border-color:var(--red-border);}
+.cat-dot{width:5px;height:5px;border-radius:50%;}
+.green .cat-dot{background:var(--green);}
+.red .cat-dot{background:var(--red);}
+.q-num{font-size:11px;color:var(--text-faint);margin-bottom:8px;font-weight:500;}
+.q-text{font-family:'DM Serif Display',serif;font-size:clamp(17px,2.5vw,20px);line-height:1.5;color:var(--text);margin-bottom:1.5rem;}
+.options{display:flex;flex-direction:column;gap:9px;margin-bottom:1.25rem;}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 15px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;cursor:pointer;text-align:left;width:100%;transition:background var(--transition),border-color var(--transition);}
+.opt:hover:not(:disabled){background:var(--surface-2);border-color:var(--text-faint);}
+.opt:disabled{cursor:default;}
+.opt-letter{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text-faint);margin-top:1px;transition:background var(--transition),border-color var(--transition),color var(--transition);}
+.opt.is-correct{background:var(--correct-bg);border-color:var(--correct-bd);}
+.opt.is-correct .opt-letter{background:var(--correct);border-color:var(--correct);color:#fff;}
+.opt.is-correct .opt-text{color:var(--correct);font-weight:500;}
+.opt.is-wrong{background:var(--wrong-bg);border-color:var(--wrong-bd);}
+.opt.is-wrong .opt-letter{background:var(--wrong);border-color:var(--wrong);color:#fff;}
+.opt.is-wrong .opt-text{color:var(--wrong);}
+.opt.is-reveal{background:var(--correct-bg);border-color:var(--correct-bd);}
+.opt.is-reveal .opt-letter{background:var(--correct);border-color:var(--correct);color:#fff;}
+.opt.is-reveal .opt-text{color:var(--correct);font-weight:500;}
+.explanation{display:none;border-left:3px solid;border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 15px;font-size:13px;line-height:1.65;color:var(--text);margin-bottom:1.25rem;}
+.explanation.green{background:var(--green-bg);border-color:var(--green);}
+.explanation.red{background:var(--red-bg);border-color:var(--red);}
+.explanation strong{font-weight:600;}
+.green .explanation strong{color:var(--green);}
+.red .explanation strong{color:var(--red);}
+.exp-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;}
+.green .exp-label{color:var(--green);}
+.red .exp-label{color:var(--red);}
+.nav-row{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.nav-btn{padding:9px 20px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:background var(--transition);}
+.nav-btn:hover{background:var(--surface-2);}
+.nav-btn.primary-green{background:var(--green);border-color:var(--green);color:#fff;}
+.nav-btn.primary-green:hover{opacity:.88;}
+.nav-btn.primary-red{background:var(--red);border-color:var(--red);color:#fff;}
+.nav-btn.primary-red:hover{opacity:.88;}
+.block-score{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem 1.5rem;text-align:center;margin-bottom:2rem;box-shadow:var(--shadow);}
+.block-score-num{font-family:'DM Serif Display',serif;font-size:56px;line-height:1;}
+.block-score-num.green{color:var(--green);}
+.block-score-num.red{color:var(--red);}
+.block-score-label{font-size:14px;color:var(--text-muted);margin-top:4px;margin-bottom:12px;}
+.block-score-msg{font-size:14px;color:var(--text);max-width:340px;margin:0 auto 1.5rem;line-height:1.6;}
+.block-score-cats{margin:0 auto 1.5rem;max-width:360px;text-align:left;}
+.cat-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.cat-row:last-child{border-bottom:none;}
+.cat-row-label{flex:1;color:var(--text);font-weight:500;}
+.cat-row-bar{width:80px;height:4px;background:var(--surface-2);border-radius:99px;overflow:hidden;}
+.cat-row-fill{height:100%;border-radius:99px;}
+.green .cat-row-fill{background:var(--green);}
+.red .cat-row-fill{background:var(--red);}
+.cat-row-score{font-size:11px;color:var(--text-muted);white-space:nowrap;}
+.final-score{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem 1.5rem;text-align:center;box-shadow:var(--shadow);margin-top:1rem;}
+.final-big{font-family:'DM Serif Display',serif;font-size:72px;line-height:1;color:var(--text);margin-bottom:6px;}
+.final-label{font-size:15px;color:var(--text-muted);margin-bottom:14px;}
+.final-split{display:flex;justify-content:center;gap:24px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.split-item{text-align:center;}
+.split-num{font-family:'DM Serif Display',serif;font-size:28px;}
+.split-num.green{color:var(--green);}
+.split-num.red{color:var(--red);}
+.split-lbl{font-size:11px;color:var(--text-faint);font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+.final-msg{font-size:14px;color:var(--text-muted);max-width:360px;margin:0 auto 1.75rem;line-height:1.6;}
+.section-divider{display:flex;align-items:center;gap:12px;margin:2.5rem 0 2rem;}
+.divider-line{flex:1;height:1px;background:var(--border);}
+.divider-icon{font-size:22px;}
+@media(max-width:560px){.q-card{padding:1.25rem 1rem 1rem;}.section-header{flex-wrap:wrap;}.final-big{font-size:54px;}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span class="top-bar-title">Factores en Salud Mental</span>
+  <div class="top-bar-right">
+    <span class="score-pill" id="global-pill">0 / 0 correctas</span>
+    <button class="theme-btn" id="theme-btn" title="Cambiar tema" onclick="toggleTheme()">🌙</button>
+  </div>
+</div>
+
+<div class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Cuadros V y VI · Psicología Clínica</div>
+    <h1 class="hero-title">Factores que influyen<br>en la salud mental</h1>
+    <p class="hero-subtitle">Quiz basado en los cuadros de factores protectores y de riesgo, especialmente en niños. Dos bloques independientes, responde a tu ritmo.</p>
+    <div class="hero-chips">
+      <span class="chip chip-green">🛡 Cuadro V · Protectores</span>
+      <span class="chip chip-red">⚠ Cuadro VI · De Riesgo</span>
+    </div>
+  </div>
+
+  <div class="resume-banner" id="resume-banner">
+    <div class="resume-top">
+      <span class="resume-icon">💾</span>
+      <div>
+        <div class="resume-text" id="resume-text">Tienes progreso guardado</div>
+        <div class="resume-sub" id="resume-sub"></div>
+      </div>
+    </div>
+    <div class="resume-actions">
+      <button class="resume-btn ghost" onclick="startFresh()">Empezar de nuevo</button>
+      <button class="resume-btn primary" onclick="resumeQuiz()">Continuar →</button>
+    </div>
+  </div>
+
+  <div id="block-protector">
+    <div class="section-header green">
+      <div class="section-icon">🛡</div>
+      <div class="section-meta">
+        <div class="section-label">Cuadro V</div>
+        <div class="section-name">Factores de Protección</div>
+      </div>
+      <div class="section-count" id="prot-count">0 / 0</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-meta"><span id="prot-prog-label">Pregunta 1</span><span id="prot-prog-pct">0%</span></div>
+      <div class="prog-track"><div class="prog-fill green" id="prot-fill" style="width:0%"></div></div>
+    </div>
+    <div id="prot-quiz">
+      <div class="q-card" id="prot-card">
+        <span class="cat-badge green" id="prot-badge"><span class="cat-dot"></span><span id="prot-cat"></span></span>
+        <div class="q-num" id="prot-qnum"></div>
+        <div class="q-text" id="prot-qtext"></div>
+        <div class="options" id="prot-opts"></div>
+        <div class="explanation green" id="prot-exp">
+          <div class="exp-label">Explicación</div>
+          <div id="prot-exp-body"></div>
+        </div>
+        <div class="nav-row">
+          <button class="nav-btn" id="prot-prev" onclick="prot.prev()">← Anterior</button>
+          <button class="nav-btn primary-green" id="prot-next" onclick="prot.next()">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+    <div class="block-score" id="prot-score">
+      <div class="block-score-num green" id="prot-score-num"></div>
+      <div class="block-score-label" id="prot-score-lbl"></div>
+      <p class="block-score-msg" id="prot-score-msg"></p>
+      <div class="block-score-cats green" id="prot-cats"></div>
+      <button class="nav-btn primary-green" onclick="prot.restart()">Reintentar bloque</button>
+    </div>
+  </div>
+
+  <div class="section-divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon">🍞</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div id="block-riesgo">
+    <div class="section-header red">
+      <div class="section-icon">⚠</div>
+      <div class="section-meta">
+        <div class="section-label">Cuadro VI</div>
+        <div class="section-name">Factores de Riesgo</div>
+      </div>
+      <div class="section-count" id="riesgo-count">0 / 0</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-meta"><span id="riesgo-prog-label">Pregunta 1</span><span id="riesgo-prog-pct">0%</span></div>
+      <div class="prog-track"><div class="prog-fill red" id="riesgo-fill" style="width:0%"></div></div>
+    </div>
+    <div id="riesgo-quiz">
+      <div class="q-card" id="riesgo-card">
+        <span class="cat-badge red" id="riesgo-badge"><span class="cat-dot"></span><span id="riesgo-cat"></span></span>
+        <div class="q-num" id="riesgo-qnum"></div>
+        <div class="q-text" id="riesgo-qtext"></div>
+        <div class="options" id="riesgo-opts"></div>
+        <div class="explanation red" id="riesgo-exp">
+          <div class="exp-label">Explicación</div>
+          <div id="riesgo-exp-body"></div>
+        </div>
+        <div class="nav-row">
+          <button class="nav-btn" id="riesgo-prev" onclick="riesgo.prev()">← Anterior</button>
+          <button class="nav-btn primary-red" id="riesgo-next" onclick="riesgo.next()">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+    <div class="block-score" id="riesgo-score">
+      <div class="block-score-num red" id="riesgo-score-num"></div>
+      <div class="block-score-label" id="riesgo-score-lbl"></div>
+      <p class="block-score-msg" id="riesgo-score-msg"></p>
+      <div class="block-score-cats red" id="riesgo-cats"></div>
+      <button class="nav-btn primary-red" onclick="riesgo.restart()">Reintentar bloque</button>
+    </div>
+  </div>
+
+  <div class="final-score" id="final-score">
+    <div class="hero-eyebrow" style="margin-bottom:12px">Resultado final</div>
+    <div class="final-big" id="final-big"></div>
+    <div class="final-label" id="final-label"></div>
+    <div class="final-split">
+      <div class="split-item"><div class="split-num green" id="final-prot-num"></div><div class="split-lbl">Protectores</div></div>
+      <div class="split-item"><div class="split-num red" id="final-riesgo-num"></div><div class="split-lbl">De Riesgo</div></div>
+    </div>
+    <p class="final-msg" id="final-msg"></p>
+    <button class="nav-btn" onclick="restartAll()" style="margin:0 auto;display:block;">Reiniciar todo</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// DATOS — respuestas correctas distribuidas entre A/B/C/D
+// ══════════════════════════════════════════════════════
+
+const PROTECTORES = [
+  // 1 — ans: 0 (A)
+  {
+    cat: "Individuales",
+    q: "¿Cuáles de los siguientes son factores protectores INDIVIDUALES según el Cuadro V?",
+    opts: [
+      "Autocontrol, autoestima, optimismo, valores, creencias morales y habilidades sociales",
+      "Armonía familiar, comunicación afectiva y normas sólidas en la familia",
+      "Sentimiento de pertenencia, clima escolar positivo y reglas contra la violencia",
+      "Seguridad económica, acceso al mercado laboral y vivienda digna"
+    ],
+    ans: 0,
+    exp: "Los <strong>factores protectores individuales</strong> del Cuadro V incluyen: alimentación adecuada, cercanía/apego con la familia, inteligencia superior a la media, logros escolares, habilidades en la resolución de problemas, <strong>autocontrol</strong>, habilidades sociales, habilidades de relación, <strong>optimismo</strong>, <strong>creencias morales</strong>, <strong>valores</strong> y <strong>autoestima</strong>."
+  },
+  // 2 — ans: 2 (C)
+  {
+    cat: "Individuales",
+    q: "Luis, de 9 años, obtiene buenas calificaciones, resuelve problemas con facilidad y mantiene un vínculo estrecho con sus padres. ¿Qué factores protectores INDIVIDUALES del Cuadro V están presentes?",
+    opts: [
+      "Padres que proveen cuidado, armonía familiar y familia segura y estable",
+      "Sentimiento de pertenencia, grupo de pares prosocial y clima escolar positivo",
+      "Logros escolares, habilidades en la resolución de problemas y cercanía/apego con la familia",
+      "Relación cercana con un mentor, seguridad económica y buena salud"
+    ],
+    ans: 2,
+    exp: "El Cuadro V incluye como factores protectores individuales: <strong>logros escolares</strong>, <strong>habilidades en la resolución de problemas</strong>, <strong>cercanía o apego con la familia</strong>, inteligencia superior a la media, autocontrol, habilidades sociales, optimismo, creencias morales, valores y autoestima."
+  },
+  // 3 — ans: 1 (B)
+  {
+    cat: "Individuales",
+    q: "Según el Cuadro V, ¿cuáles de los siguientes NO pertenecen a los factores protectores individuales?",
+    opts: [
+      "Autocontrol, optimismo y autoestima",
+      "Armonía familiar, familia pequeña y más de dos años entre embarazos",
+      "Habilidades sociales, habilidades de relación y valores",
+      "Creencias morales, logros escolares e inteligencia superior a la media"
+    ],
+    ans: 1,
+    exp: "<strong>Armonía familiar</strong>, <strong>familia pequeña</strong> y <strong>más de dos años entre embarazos</strong> son factores protectores <strong>familiares</strong>, no individuales. Los factores individuales son características propias del niño como autocontrol, optimismo, valores, autoestima y habilidades sociales."
+  },
+  // 4 — ans: 0 (A)
+  {
+    cat: "Familiares",
+    q: "Ximena, 7 años, proviene de una familia con normas claras, donde los padres le brindan cuidado constante y existe comunicación afectiva. ¿Qué factores protectores FAMILIARES del Cuadro V están presentes?",
+    opts: [
+      "Padres que proveen cuidado y ayuda, normas y moral sólidas en la familia, comunicación afectiva",
+      "Autocontrol, optimismo y habilidades sociales de la niña",
+      "Clima escolar positivo, colaboración y sentimiento de pertenencia",
+      "Seguridad económica, vivienda digna y acceso al mercado laboral"
+    ],
+    ans: 0,
+    exp: "El Cuadro V lista como <strong>factores protectores familiares</strong>: padres que proveen cuidado y ayuda, armonía familiar, familia segura y estable, familia pequeña, más de dos años entre embarazos, responsabilidades en la familia, relación de apoyo con otro adulto, <strong>normas y moral sólidas</strong>, <strong>comunicación afectiva</strong> y expresión emocional."
+  },
+  // 5 — ans: 3 (D)
+  {
+    cat: "Familiares",
+    q: "¿Cuál de las siguientes listas contiene ÚNICAMENTE factores protectores FAMILIARES del Cuadro V?",
+    opts: [
+      "Autoestima, autocontrol, optimismo, valores y creencias morales",
+      "Sentimiento de pertenencia, clima escolar positivo, colaboración y reglas contra la violencia",
+      "Seguridad económica, acceso al mercado laboral, vivienda digna y buena salud",
+      "Armonía familiar, familia segura y estable, expresión emocional, comunicación afectiva y normas y moral sólidas"
+    ],
+    ans: 3,
+    exp: "Los <strong>factores protectores familiares</strong> son: padres que proveen cuidado, <strong>armonía familiar</strong>, <strong>familia segura y estable</strong>, familia pequeña, más de dos años entre embarazos, responsabilidades en la familia, relación de apoyo con otro adulto, <strong>normas y moral sólidas</strong>, <strong>comunicación afectiva</strong> y <strong>expresión emocional</strong>."
+  },
+  // 6 — ans: 0 (A)
+  {
+    cat: "Familiares",
+    q: "Según el Cuadro V, ¿qué papel juega 'más de dos años entre embarazos' como factor protector?",
+    opts: [
+      "Es un factor protector FAMILIAR que favorece la atención y cuidado que la familia puede brindar a cada hijo",
+      "Es un factor protector INDIVIDUAL que mejora la salud biológica del niño directamente",
+      "Es un factor protector SOCIAL vinculado a políticas de salud pública",
+      "Es un factor protector ESCOLAR que reduce el ausentismo"
+    ],
+    ans: 0,
+    exp: "'<strong>Más de dos años entre embarazos</strong>' aparece en el Cuadro V como un <strong>factor protector familiar</strong>. Un espaciado adecuado entre nacimientos permite que la familia distribuya mejor el cuidado, atención y recursos entre los hijos."
+  },
+  // 7 — ans: 2 (C)
+  {
+    cat: "Escolares",
+    q: "Una escuela primaria promueve el trabajo en equipo, tiene un ambiente ordenado y aplica reglas claras contra la violencia. ¿Qué factores protectores ESCOLARES del Cuadro V se están fortaleciendo?",
+    opts: [
+      "Armonía familiar, normas sólidas y comunicación afectiva",
+      "Autocontrol, optimismo y habilidades sociales individuales",
+      "Clima escolar positivo, colaboración y apoyo, y reglas en la escuela en contra de la violencia",
+      "Seguridad económica y oferta de oportunidades en momentos críticos"
+    ],
+    ans: 2,
+    exp: "El Cuadro V identifica como <strong>factores protectores escolares</strong>: sentimiento de pertenencia, <strong>clima escolar positivo</strong>, grupo de pares prosocial, <strong>colaboración y apoyo</strong>, responsabilidades, oportunidades de éxito y reconocimiento de logros, y <strong>reglas en la escuela en contra de la violencia</strong>."
+  },
+  // 8 — ans: 1 (B)
+  {
+    cat: "Escolares",
+    q: "¿Cuáles son TODOS los factores protectores ESCOLARES listados en el Cuadro V?",
+    opts: [
+      "Armonía familiar, comunicación afectiva, normas sólidas y familia segura y estable",
+      "Sentimiento de pertenencia, clima escolar positivo, grupo de pares prosocial, colaboración y apoyo, responsabilidades, oportunidades de éxito y reconocimiento de logros, y reglas contra la violencia",
+      "Autocontrol, habilidades sociales, optimismo, valores y creencias morales",
+      "Seguridad económica, buena salud, vivienda digna y acceso al mercado laboral"
+    ],
+    ans: 1,
+    exp: "Los <strong>factores protectores escolares</strong> completos del Cuadro V son: <strong>sentimiento de pertenencia</strong>, <strong>clima escolar positivo</strong>, <strong>grupo de pares prosocial</strong>, <strong>colaboración y apoyo</strong>, <strong>responsabilidades</strong>, <strong>oportunidades de éxito y reconocimiento de logros</strong>, y <strong>reglas en la escuela en contra de la violencia</strong>."
+  },
+  // 9 — ans: 3 (D)
+  {
+    cat: "Sociales",
+    q: "Un municipio ofrece empleo estable, vivienda digna, servicios de salud accesibles y un mentor comunitario para jóvenes en riesgo. ¿Qué factores protectores SOCIALES del Cuadro V se están garantizando?",
+    opts: [
+      "Normas y moral sólidas, comunicación afectiva y armonía familiar",
+      "Logros escolares, autocontrol y habilidades de relación",
+      "Sentimiento de pertenencia, colaboración y reglas contra la violencia",
+      "Relación cercana con una persona significativa (mentor), seguridad económica, buena salud, acceso al mercado laboral y vivienda digna"
+    ],
+    ans: 3,
+    exp: "Los <strong>factores protectores sociales</strong> del Cuadro V incluyen: <strong>relación cercana con una persona significativa</strong> (compañero/mentor), oferta de oportunidades en momentos críticos, <strong>seguridad económica</strong>, <strong>buena salud</strong>, <strong>acceso al mercado laboral</strong> y <strong>vivienda digna</strong>."
+  },
+  // 10 — ans: 2 (C)
+  {
+    cat: "Eventos",
+    q: "Después de que los padres de Tomás se divorciaron, su tío se convirtió en su figura de apoyo principal, ofreciéndole estabilidad económica y acompañamiento en momentos difíciles. Según el Cuadro V, ¿qué factores protectores de EVENTOS están presentes?",
+    opts: [
+      "Armonía familiar y familia segura y estable",
+      "Clima escolar positivo y sentimiento de pertenencia",
+      "Relación cercana con una persona significativa (compañero/mentor), oferta de oportunidades en momentos críticos y seguridad económica",
+      "Autocontrol, optimismo y creencias morales"
+    ],
+    ans: 2,
+    exp: "El Cuadro V señala que los <strong>factores protectores de EVENTOS</strong> son: <strong>relación cercana con una persona significativa</strong> (compañero/mentor), <strong>oferta de oportunidades en momentos críticos</strong> o en cambios importantes, <strong>seguridad económica</strong> y <strong>buena salud</strong>. Son los mismos que los sociales, pero se activan ante eventos específicos de vida."
+  },
+  // 11 — ans: 0 (A)
+  {
+    cat: "Eventos",
+    q: "¿Por qué los factores protectores de la categoría EVENTOS del Cuadro V son relevantes para la salud mental infantil?",
+    opts: [
+      "Porque actúan como amortiguadores en momentos críticos de cambio (divorcio, pérdida, mudanza), reduciendo el impacto negativo sobre la salud mental",
+      "Porque son los únicos factores que el niño puede controlar directamente",
+      "Porque solo afectan a niños mayores de 12 años con historial de trauma",
+      "Porque garantizan automáticamente la ausencia de factores de riesgo familiares"
+    ],
+    ans: 0,
+    exp: "Los <strong>factores protectores de EVENTOS</strong> son especialmente relevantes porque <strong>actúan como amortiguadores durante eventos vitales estresantes</strong> como divorcios, muertes, cambios de vivienda o crisis económicas, reduciendo su impacto negativo en la salud mental del niño."
+  },
+  // 12 — ans: 1 (B)
+  {
+    cat: "Análisis",
+    q: "Según el Cuadro V, ¿qué tienen en común las categorías 'Sociales' y 'Eventos' en sus factores protectores?",
+    opts: [
+      "Son completamente distintos; los sociales son permanentes y los de eventos son temporales",
+      "Comparten los mismos cuatro factores: relación cercana con persona significativa, oferta de oportunidades en momentos críticos, seguridad económica y buena salud",
+      "Los eventos incluyen factores escolares y los sociales incluyen factores individuales",
+      "No tienen relación entre sí en el Cuadro V"
+    ],
+    ans: 1,
+    exp: "El Cuadro V muestra que las categorías <strong>Sociales y Eventos comparten exactamente los mismos cuatro factores protectores</strong>: relación cercana con una persona significativa (compañero/mentor), oferta de oportunidades en momentos críticos o en cambios importantes, seguridad económica y buena salud. La diferencia está en el contexto de activación."
+  },
+  // 13 — ans: 3 (D)
+  {
+    cat: "Análisis",
+    q: "Un psicólogo evalúa a un niño con alimentación adecuada, alta autoestima y sólidas creencias morales, pero sin apoyo familiar ni amigos prosociales. ¿Cómo se interpreta esto con el Cuadro V?",
+    opts: [
+      "El niño está completamente protegido porque los factores individuales son suficientes",
+      "La falta de amigos prosociales solo afecta el rendimiento académico, no la salud mental",
+      "Los factores individuales y familiares son independientes y no interactúan entre sí",
+      "El niño tiene factores protectores individuales sólidos, pero carece de factores protectores familiares y escolares que complementen y refuercen su bienestar"
+    ],
+    ans: 3,
+    exp: "El Cuadro V muestra cinco categorías de factores protectores que operan de manera complementaria. Un niño con <strong>factores individuales sólidos</strong> pero sin <strong>factores familiares</strong> ni <strong>escolares</strong> tiene una red de protección incompleta. La intervención debe trabajar en todas las categorías simultáneamente."
+  }
+];
+
+const RIESGO = [
+  // 1 — ans: 2 (C)
+  {
+    cat: "Individuales",
+    q: "Andrés nació prematuro, tiene daño cerebral prenatal, discapacidad intelectual leve y temperamento difícil. Según el Cuadro VI, ¿a qué categoría de factores de riesgo corresponden estas características?",
+    opts: [
+      "Factores de riesgo FAMILIARES: madre adolescente y familia disfuncional",
+      "Factores de riesgo SOCIALES: desventaja socioeconómica y discriminación",
+      "Factores de riesgo INDIVIDUALES: daño cerebral prenatal, nacimiento prematuro, discapacidad intelectual y temperamento difícil",
+      "Factores de riesgo de EVENTOS: enfermedad física o discapacidad"
+    ],
+    ans: 2,
+    exp: "El Cuadro VI lista como <strong>factores de riesgo individuales</strong>: alteraciones genéticas, <strong>daño cerebral prenatal</strong>, <strong>nacimiento prematuro</strong>, daño al nacer, bajo peso y complicaciones al nacer, discapacidad física e intelectual, salud deficiente en la infancia, apego inseguro, inteligencia deficiente, <strong>temperamento difícil</strong>, enfermedad crónica, habilidades sociales deficientes, autoestima baja, alienación/aislamiento e impulsividad."
+  },
+  // 2 — ans: 0 (A)
+  {
+    cat: "Individuales",
+    q: "¿Cuál de las siguientes listas contiene ÚNICAMENTE factores de riesgo INDIVIDUALES del Cuadro VI?",
+    opts: [
+      "Impulsividad, autoestima baja, alienación/aislamiento, habilidades sociales deficientes, apego inseguro y temperamento difícil",
+      "Madre adolescente, familia disfuncional, disciplina inconsistente y abuso de sustancias en los padres",
+      "Fracaso escolar, deserción escolar, grupo de pares desafiante y peleas/riñas",
+      "Desventaja socioeconómica, discriminación, violencia en la zona de vivienda y aislamiento social"
+    ],
+    ans: 0,
+    exp: "Los <strong>factores de riesgo individuales</strong> del Cuadro VI incluyen: alteraciones genéticas, daño cerebral prenatal, nacimiento prematuro, bajo peso, discapacidad física e intelectual, salud deficiente, <strong>apego inseguro</strong>, inteligencia deficiente, <strong>temperamento difícil</strong>, enfermedad crónica, <strong>habilidades sociales deficientes</strong>, <strong>autoestima baja</strong>, <strong>alienación/aislamiento</strong> e <strong>impulsividad</strong>."
+  },
+  // 3 — ans: 3 (D)
+  {
+    cat: "Individuales",
+    q: "Según el Cuadro VI, ¿cuál de los siguientes NO es un factor de riesgo individual?",
+    opts: [
+      "Impulsividad",
+      "Alteraciones genéticas",
+      "Apego inseguro en la infancia",
+      "Fracaso escolar"
+    ],
+    ans: 3,
+    exp: "El <strong>fracaso escolar</strong> es un factor de riesgo <strong>escolar</strong>, no individual. Los factores de riesgo individuales del Cuadro VI son: alteraciones genéticas, daño cerebral prenatal, nacimiento prematuro, daño al nacer, bajo peso, discapacidad física e intelectual, salud deficiente, apego inseguro, inteligencia deficiente, temperamento difícil, enfermedad crónica, habilidades sociales deficientes, autoestima baja, alienación/aislamiento e impulsividad."
+  },
+  // 4 — ans: 1 (B)
+  {
+    cat: "Familiares",
+    q: "Sofía vive con su madre soltera, tiene 5 hermanos, su padre presenta alcoholismo y la disciplina en casa es rígida e inconsistente. Según el Cuadro VI, ¿qué factores de riesgo FAMILIARES están presentes?",
+    opts: [
+      "Fracaso escolar, rechazo de los padres y bajo apego a la escuela",
+      "Padre o madre soltero, familia numerosa, abuso de sustancias en los padres y disciplina inconsistente y/o rígida",
+      "Desventaja socioeconómica, discriminación social y aislamiento social",
+      "Pobreza, encarcelamiento y desempleo/inseguridad de empleo"
+    ],
+    ans: 1,
+    exp: "El Cuadro VI identifica como <strong>factores de riesgo familiares</strong>: madre adolescente, <strong>padre o madre soltero</strong>, <strong>familia numerosa</strong>, modelos con rol antisocial, falta de armonía y/o violencia familiar, familia disfuncional, divorcio y/o separación, negligencia, desempleo prolongado de los padres, <strong>abuso de sustancias en los padres</strong>, problemas mentales en los padres, <strong>disciplina inconsistente y/o rígida</strong> y experiencias de rechazo."
+  },
+  // 5 — ans: 2 (C)
+  {
+    cat: "Familiares",
+    q: "¿Cuál de las siguientes opciones contiene ÚNICAMENTE factores de riesgo FAMILIARES del Cuadro VI?",
+    opts: [
+      "Fracaso escolar, deserción escolar, peleas/riñas y grupo de pares desafiante",
+      "Impulsividad, autoestima baja, alienación/aislamiento y apego inseguro",
+      "Madre adolescente, familia numerosa, modelos con rol antisocial, divorcio y/o separación, negligencia con el cuidado del niño y disciplina inconsistente y/o rígida",
+      "Desempleo, pobreza, encarcelamiento y falta de hogar"
+    ],
+    ans: 2,
+    exp: "Los <strong>factores de riesgo familiares</strong> completos del Cuadro VI son: <strong>madre adolescente</strong>, padre o madre soltero, <strong>familia numerosa</strong>, <strong>modelos con rol antisocial</strong>, falta de armonía y/o violencia familiar, familia disfuncional, <strong>divorcio y/o separación</strong>, <strong>negligencia</strong> con el cuidado del niño, desempleo prolongado de los padres, abuso de sustancias en los padres, problemas mentales en los padres, <strong>disciplina inconsistente y/o rígida</strong> y experiencias de rechazo."
+  },
+  // 6 — ans: 0 (A)
+  {
+    cat: "Escolares",
+    q: "Miguel, 12 años, ha reprobado dos veces, tiene peleas frecuentes, se junta con compañeros que consumen sustancias y sus maestros lo rechazan. Según el Cuadro VI, ¿qué factores de riesgo ESCOLARES se identifican?",
+    opts: [
+      "Peleas/riñas, rechazo de los padres, bajo apego a la escuela, grupo de pares desafiante y fracaso escolar",
+      "Alteraciones genéticas, temperamento difícil y habilidades sociales deficientes",
+      "Desventaja socioeconómica, aislamiento social y violencia en la zona de vivienda",
+      "Abuso físico, pobreza y responsabilidad en el cuidado de un enfermo"
+    ],
+    ans: 0,
+    exp: "El Cuadro VI lista como <strong>factores de riesgo escolares</strong>: <strong>peleas/riñas</strong>, rechazo de los padres, <strong>bajo apego a la escuela</strong>, manejo inadecuado de la conducta, <strong>grupo de pares desafiante</strong>, <strong>fracaso escolar</strong>, cambios de escuela, relaciones insatisfactorias, deserción escolar, falta de expectativas y expectativas falsas."
+  },
+  // 7 — ans: 3 (D)
+  {
+    cat: "Escolares",
+    q: "Según el Cuadro VI, ¿cuáles son TODOS los factores de riesgo ESCOLARES?",
+    opts: [
+      "Madre adolescente, familia numerosa, violencia familiar y negligencia con el cuidado del niño",
+      "Impulsividad, autoestima baja, alienación, apego inseguro y temperamento difícil",
+      "Desempleo, pobreza, aislamiento social, discriminación y sociedad competitiva",
+      "Peleas/riñas, rechazo de los padres, bajo apego a la escuela, manejo inadecuado de la conducta, grupo de pares desafiante, fracaso escolar, cambios de escuela, relaciones insatisfactorias, deserción escolar, falta de expectativas y expectativas falsas"
+    ],
+    ans: 3,
+    exp: "Los <strong>factores de riesgo escolares</strong> completos del Cuadro VI son: <strong>peleas/riñas</strong>, rechazo de los padres, <strong>bajo apego a la escuela</strong>, manejo inadecuado de la conducta, <strong>grupo de pares desafiante</strong>, <strong>fracaso escolar</strong>, cambios de escuela, relaciones insatisfactorias, <strong>deserción escolar</strong>, <strong>falta de expectativas</strong> y <strong>expectativas falsas</strong>."
+  },
+  // 8 — ans: 1 (B)
+  {
+    cat: "Sociales",
+    q: "La colonia donde vive Fernanda presenta delincuencia frecuente, hacinamiento, discriminación étnica hacia su familia y no tiene áreas de recreo para niños. ¿Qué factores de riesgo SOCIALES del Cuadro VI se identifican?",
+    opts: [
+      "Madre adolescente, familia disfuncional y disciplina inconsistente",
+      "Desventaja socioeconómica, discriminación social y cultural, violencia y criminalidad, densidad de población y falta de servicios como transporte y lugares de recreo",
+      "Fracaso escolar, deserción escolar y grupo de pares desafiante",
+      "Abuso físico, encarcelamiento y guerra o desastres naturales"
+    ],
+    ans: 1,
+    exp: "Los <strong>factores de riesgo sociales</strong> del Cuadro VI incluyen: <strong>desventaja socioeconómica</strong>, <strong>discriminación social y cultural</strong>, <strong>violencia y criminalidad en la zona de vivienda</strong>, densidad de población y condiciones inadecuadas de la vivienda, <strong>falta de servicios de apoyo</strong> como transporte y lugares de recreo, aislamiento social y sociedad competitiva."
+  },
+  // 9 — ans: 0 (A)
+  {
+    cat: "Sociales",
+    q: "¿Cuál de las siguientes opciones contiene ÚNICAMENTE factores de riesgo SOCIALES del Cuadro VI?",
+    opts: [
+      "Desventaja socioeconómica, discriminación social y cultural, violencia y criminalidad, densidad de población, falta de servicios, aislamiento social y sociedad competitiva",
+      "Abuso físico, muerte de un familiar, desempleo, falta de hogar y pobreza",
+      "Peleas/riñas, fracaso escolar, deserción escolar y expectativas falsas",
+      "Madre adolescente, familia numerosa, modelos antisociales y negligencia"
+    ],
+    ans: 0,
+    exp: "Los <strong>factores de riesgo sociales</strong> completos del Cuadro VI son: <strong>desventaja socioeconómica</strong>, <strong>discriminación social y cultural</strong>, <strong>violencia y criminalidad en la zona de vivienda</strong>, densidad de población y condiciones inadecuadas de la vivienda, falta de servicios de apoyo como transporte y lugares de recreo, <strong>aislamiento social</strong> y <strong>sociedad competitiva</strong>."
+  },
+  // 10 — ans: 2 (C)
+  {
+    cat: "Eventos",
+    q: "El padre de Rodrigo perdió su empleo, la familia fue desalojada de su casa y él tuvo que hacerse cargo del cuidado de su abuela enferma. Según el Cuadro VI, ¿qué factores de riesgo de EVENTOS están presentes?",
+    opts: [
+      "Peleas en la escuela, fracaso escolar y grupo de pares desafiante",
+      "Disciplina inconsistente, familia disfuncional y abuso de sustancias en los padres",
+      "Desempleo/inseguridad de empleo, falta de hogar y responsabilidad en el cuidado de un enfermo o discapacitado",
+      "Aislamiento social, discriminación cultural y sociedad competitiva"
+    ],
+    ans: 2,
+    exp: "El Cuadro VI lista como <strong>factores de riesgo de EVENTOS</strong>: abuso físico/sexual/emocional, muerte de un familiar, enfermedad física o discapacidad, <strong>desempleo/inseguridad de empleo</strong>, <strong>falta de hogar</strong>, encarcelamiento, pobreza e inseguridad económica, accidentes de trabajo, <strong>responsabilidad en el cuidado de un enfermo o discapacitado</strong>, residencia en lugar de cuidados o asilo y guerra o desastres naturales."
+  },
+  // 11 — ans: 3 (D)
+  {
+    cat: "Eventos",
+    q: "Un niño fue víctima de abuso sexual y presenció la muerte de su madre. Según el Cuadro VI, ¿a qué categoría pertenecen estos hechos y qué otros elementos forman parte de esa misma categoría?",
+    opts: [
+      "Factores FAMILIARES: violencia familiar y negligencia con el cuidado del niño",
+      "Factores INDIVIDUALES: apego inseguro y autoestima baja generados por el abuso",
+      "Factores SOCIALES: discriminación y aislamiento social derivados del trauma",
+      "Factores de EVENTOS: se acompañan de pobreza, encarcelamiento, desempleo, falta de hogar, accidentes de trabajo, residencia en lugar de cuidados y guerra o desastres naturales"
+    ],
+    ans: 3,
+    exp: "El <strong>abuso físico, sexual y emocional</strong> y la <strong>muerte de un familiar</strong> pertenecen a los <strong>factores de riesgo de EVENTOS</strong> del Cuadro VI. Esta categoría también incluye: enfermedad física o discapacidad, desempleo, falta de hogar, encarcelamiento, <strong>pobreza e inseguridad económica</strong>, accidentes de trabajo, responsabilidad en cuidado de un enfermo, residencia en lugar de cuidados y <strong>guerra o desastres naturales</strong>."
+  },
+  // 12 — ans: 1 (B)
+  {
+    cat: "Eventos",
+    q: "¿Cuál de las siguientes listas contiene ÚNICAMENTE factores de riesgo de EVENTOS del Cuadro VI?",
+    opts: [
+      "Desventaja socioeconómica, discriminación, violencia en la zona y aislamiento social",
+      "Abuso físico, sexual y emocional; muerte de un familiar; enfermedad física o discapacidad; desempleo; falta de hogar; encarcelamiento; pobreza; accidentes de trabajo; responsabilidad en cuidado de enfermo; residencia en asilo; guerra o desastres naturales",
+      "Peleas/riñas, fracaso escolar, deserción y expectativas falsas",
+      "Madre adolescente, familia numerosa, violencia familiar y disciplina inconsistente"
+    ],
+    ans: 1,
+    exp: "Los <strong>factores de riesgo de EVENTOS</strong> completos del Cuadro VI son: <strong>abuso físico, sexual y emocional</strong>, muerte de un familiar, enfermedad física o discapacidad, desempleo/inseguridad de empleo, falta de hogar, <strong>encarcelamiento</strong>, pobreza e inseguridad económica, accidentes de trabajo, responsabilidad en el cuidado de un enfermo o discapacitado, residencia en lugar de cuidados o asilo, y <strong>guerra o desastres naturales</strong>."
+  },
+  // 13 — ans: 0 (A)
+  {
+    cat: "Análisis comparativo",
+    q: "La 'autoestima' aparece en AMBOS cuadros. ¿Cómo debe interpretar el psicólogo este hecho en su intervención?",
+    opts: [
+      "La autoestima ALTA es factor protector individual (Cuadro V); la autoestima BAJA es factor de riesgo individual (Cuadro VI). El mismo dominio opera en dirección opuesta según su nivel",
+      "La autoestima es solo un factor familiar que depende del tipo de crianza recibida",
+      "La autoestima es un factor escolar que depende exclusivamente del rendimiento académico",
+      "Que la autoestima aparezca en ambos cuadros indica que es un factor neutro sin relevancia clínica"
+    ],
+    ans: 0,
+    exp: "Los Cuadros V y VI ilustran que el mismo dominio puede operar en direcciones opuestas: la <strong>autoestima alta</strong> es un <strong>factor protector individual</strong> (Cuadro V), mientras que la <strong>autoestima baja</strong> es un <strong>factor de riesgo individual</strong> (Cuadro VI). La intervención psicológica debe <strong>fortalecer</strong> los factores protectores y <strong>reducir</strong> los factores de riesgo en todos los niveles."
+  },
+  // 14 — ans: 2 (C)
+  {
+    cat: "Análisis comparativo",
+    q: "Una familia con armonía familiar y comunicación afectiva (Cuadro V) protege a sus hijos, mientras que una familia con violencia familiar y negligencia (Cuadro VI) los expone a riesgo. ¿Qué principio ilustran estos cuadros?",
+    opts: [
+      "Los factores familiares solo operan como factores de riesgo en familias disfuncionales",
+      "Los factores escolares siempre son más importantes que los familiares para la salud mental",
+      "Las mismas categorías (familiar, escolar, social, etc.) pueden contener factores protectores O factores de riesgo según las condiciones presentes; el contexto determina el impacto en salud mental",
+      "Los factores individuales son suficientes para contrarrestar cualquier factor de riesgo familiar"
+    ],
+    ans: 2,
+    exp: "Los Cuadros V y VI ilustran que <strong>las mismas categorías de factores</strong> (individual, familiar, escolar, social, eventos) pueden operar como <strong>factores protectores o de riesgo</strong> dependiendo de las condiciones específicas. La <strong>armonía familiar</strong> protege; la <strong>violencia familiar</strong> daña. Por eso la intervención debe evaluar el balance entre ambos cuadros en cada caso particular."
+  }
+];
+
+// ══════════════════════════════════════════════════════
+// STORAGE
+// ══════════════════════════════════════════════════════
+const SAVE_KEY = 'quiz_factores_v3';
+
+function saveAll() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      prot:   { cur: prot.cur,   answered: prot.answered   },
+      riesgo: { cur: riesgo.cur, answered: riesgo.answered },
+      theme:  document.documentElement.getAttribute('data-theme')
+    }));
+  } catch(e) {}
+}
+
+function loadAll() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    if (!d || !d.prot || !d.riesgo) return null;
+    if (d.prot.answered.length !== PROTECTORES.length) return null;
+    if (d.riesgo.answered.length !== RIESGO.length) return null;
+    return d;
+  } catch(e) { return null; }
+}
+
+function clearAll() {
+  try { localStorage.removeItem(SAVE_KEY); } catch(e) {}
+}
+
+// ══════════════════════════════════════════════════════
+// BLOCK ENGINE
+// ══════════════════════════════════════════════════════
+function BlockQuiz(id, data, color) {
+  this.id       = id;
+  this.data     = data;
+  this.color    = color;
+  this.cur      = 0;
+  this.answered = new Array(data.length).fill(null);
+
+  this.$ = (sel) => document.getElementById(sel);
+
+  this.render = function() {
+    const q   = this.data[this.cur];
+    const n   = this.data.length;
+    const pct = Math.round((this.cur + 1) / n * 100);
+
+    this.$(`${this.id}-fill`).style.width            = pct + '%';
+    this.$(`${this.id}-prog-label`).textContent       = `Pregunta ${this.cur + 1} de ${n}`;
+    this.$(`${this.id}-prog-pct`).textContent         = pct + '%';
+    this.$(`${this.id}-cat`).textContent              = q.cat;
+    this.$(`${this.id}-qnum`).textContent             = `${this.id === 'prot' ? 'Cuadro V' : 'Cuadro VI'} · ${this.cur + 1} / ${n}`;
+    this.$(`${this.id}-qtext`).textContent            = q.q;
+
+    const optsEl = this.$(`${this.id}-opts`);
+    optsEl.innerHTML = '';
+    const sel = this.answered[this.cur];
+    q.opts.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      if (sel !== null) {
+        btn.disabled = true;
+        if (i === q.ans) btn.classList.add(sel === i ? 'is-correct' : 'is-reveal');
+        else if (i === sel) btn.classList.add('is-wrong');
+      }
+      btn.innerHTML = `<span class="opt-letter">${String.fromCharCode(65+i)}</span><span class="opt-text">${opt}</span>`;
+      if (sel === null) btn.addEventListener('click', () => this.select(i));
+      optsEl.appendChild(btn);
+    });
+
+    const expEl  = this.$(`${this.id}-exp`);
+    const expBod = this.$(`${this.id}-exp-body`);
+    if (sel !== null) {
+      expEl.style.display = 'block';
+      expBod.innerHTML = q.exp;
+    } else {
+      expEl.style.display = 'none';
+    }
+
+    this.$(`${this.id}-prev`).style.visibility = this.cur === 0 ? 'hidden' : 'visible';
+    this.$(`${this.id}-next`).textContent = this.cur === n - 1 ? 'Ver resultados →' : 'Siguiente →';
+
+    const done = this.answered.filter(a => a !== null).length;
+    this.$(`${this.id}-count`).textContent = `${done} / ${n}`;
+
+    updateGlobalPill();
+    saveAll();
+  };
+
+  this.select = function(i) {
+    this.answered[this.cur] = i;
+    this.render();
+  };
+
+  this.next = function() {
+    if (this.cur === this.data.length - 1) { this.showScore(); return; }
+    this.cur++;
+    this.render();
+  };
+
+  this.prev = function() {
+    if (this.cur > 0) { this.cur--; this.render(); }
+  };
+
+  this.showScore = function() {
+    this.$(`${this.id}-card`).style.display  = 'none';
+    const scoreEl = this.$(`${this.id}-score`);
+    scoreEl.style.display = 'block';
+
+    const correct = this.answered.filter((a,i) => a === this.data[i].ans).length;
+    const total   = this.data.length;
+    const pct     = Math.round(correct / total * 100);
+
+    this.$(`${this.id}-score-num`).textContent = `${correct}/${total}`;
+    this.$(`${this.id}-score-lbl`).textContent = `${pct}% de respuestas correctas`;
+
+    const msgs = [
+      '¡Perfecto! Dominas todos los factores de este cuadro.',
+      '¡Muy bien! Repasa las categorías donde fallaste.',
+      'Regular. Vuelve a revisar el cuadro con detalle.',
+      'Necesitas repasar este cuadro antes del examen.'
+    ];
+    this.$(`${this.id}-score-msg`).textContent =
+      pct === 100 ? msgs[0] : pct >= 70 ? msgs[1] : pct >= 50 ? msgs[2] : msgs[3];
+
+    const cats = {};
+    this.data.forEach((q,i) => {
+      if (!cats[q.cat]) cats[q.cat] = {ok:0, total:0};
+      cats[q.cat].total++;
+      if (this.answered[i] === q.ans) cats[q.cat].ok++;
+    });
+    const catsEl = this.$(`${this.id}-cats`);
+    catsEl.innerHTML = '';
+    for (const [c, s] of Object.entries(cats)) {
+      const p = Math.round(s.ok / s.total * 100);
+      const row = document.createElement('div');
+      row.className = 'cat-row';
+      row.innerHTML = `<span class="cat-row-label">${c}</span><div class="cat-row-bar"><div class="cat-row-fill" style="width:${p}%"></div></div><span class="cat-row-score">${s.ok}/${s.total}</span>`;
+      catsEl.appendChild(row);
+    }
+
+    checkFinal();
+    saveAll();
+  };
+
+  this.restart = function() {
+    this.cur = 0;
+    this.answered = new Array(this.data.length).fill(null);
+    this.$(`${this.id}-score`).style.display = 'none';
+    this.$(`${this.id}-card`).style.display  = 'block';
+    this.render();
+    document.getElementById('final-score').style.display = 'none';
+    saveAll();
+  };
+}
+
+const prot   = new BlockQuiz('prot',   PROTECTORES, 'green');
+const riesgo = new BlockQuiz('riesgo', RIESGO,      'red');
+
+function updateGlobalPill() {
+  const total   = PROTECTORES.length + RIESGO.length;
+  const correct = [...prot.answered, ...riesgo.answered]
+    .filter((a,i) => {
+      if (i < PROTECTORES.length) return a === PROTECTORES[i].ans;
+      return a === RIESGO[i - PROTECTORES.length].ans;
+    }).length;
+  document.getElementById('global-pill').textContent = `${correct} / ${total} correctas`;
+}
+
+function checkFinal() {
+  const pDone = prot.answered.every(a => a !== null);
+  const rDone = riesgo.answered.every(a => a !== null);
+  if (!pDone || !rDone) return;
+
+  const pCor  = prot.answered.filter((a,i) => a === PROTECTORES[i].ans).length;
+  const rCor  = riesgo.answered.filter((a,i) => a === RIESGO[i].ans).length;
+  const total = PROTECTORES.length + RIESGO.length;
+  const tot_c = pCor + rCor;
+  const pct   = Math.round(tot_c / total * 100);
+
+  const fs = document.getElementById('final-score');
+  fs.style.display = 'block';
+  document.getElementById('final-big').textContent        = `${tot_c}/${total}`;
+  document.getElementById('final-label').textContent      = `${pct}% de aciertos totales`;
+  document.getElementById('final-prot-num').textContent   = `${pCor}/${PROTECTORES.length}`;
+  document.getElementById('final-riesgo-num').textContent = `${rCor}/${RIESGO.length}`;
+
+  const msgs = [
+    '¡Dominas ambos cuadros! Estás listo/a para el examen.',
+    'Muy buen desempeño. Repasa los puntos donde fallaste.',
+    'Desempeño regular. Vuelve a revisar ambos cuadros.',
+    'Necesitas repasar los cuadros V y VI con detenimiento.'
+  ];
+  document.getElementById('final-msg').textContent =
+    pct === 100 ? msgs[0] : pct >= 70 ? msgs[1] : pct >= 50 ? msgs[2] : msgs[3];
+  fs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function restartAll() {
+  clearAll();
+  prot.restart();
+  riesgo.restart();
+  document.getElementById('final-score').style.display = 'none';
+}
+
+function toggleTheme() {
+  const html   = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('theme-btn').textContent = isDark ? '🌙' : '☀️';
+  saveAll();
+}
+
+function applyTheme(theme) {
+  if (!theme) return;
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('theme-btn').textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+function resumeQuiz() {
+  document.getElementById('resume-banner').classList.remove('visible');
+  prot.render();
+  riesgo.render();
+}
+
+function startFresh() {
+  clearAll();
+  document.getElementById('resume-banner').classList.remove('visible');
+  prot.cur = 0; prot.answered = new Array(PROTECTORES.length).fill(null);
+  riesgo.cur = 0; riesgo.answered = new Array(RIESGO.length).fill(null);
+  prot.render();
+  riesgo.render();
+}
+
+const saved = loadAll();
+if (saved && (saved.prot.answered.some(a => a !== null) || saved.riesgo.answered.some(a => a !== null))) {
+  prot.cur      = saved.prot.cur;
+  prot.answered = saved.prot.answered;
+  riesgo.cur      = saved.riesgo.cur;
+  riesgo.answered = saved.riesgo.answered;
+  applyTheme(saved.theme);
+
+  const totalDone = [...saved.prot.answered, ...saved.riesgo.answered].filter(a => a !== null).length;
+  document.getElementById('resume-text').textContent = `Tienes progreso guardado — ${totalDone} preguntas respondidas`;
+  document.getElementById('resume-sub').textContent  =
+    `Protectores: pregunta ${saved.prot.cur + 1} · Riesgo: pregunta ${saved.riesgo.cur + 1}`;
+  document.getElementById('resume-banner').classList.add('visible');
+
+  if (saved.prot.answered.every(a => a !== null)) {
+    prot.render(); prot.showScore();
+  } else { prot.render(); }
+
+  if (saved.riesgo.answered.every(a => a !== null)) {
+    riesgo.render(); riesgo.showScore();
+  } else { riesgo.render(); }
+
+} else {
+  prot.render();
+  riesgo.render();
+}
+document.getElementById("footerYear").textContent = new Date().getFullYear();
+</script>
+<footer class="site-footer">
+  <a href="https://monsichavez07.github.io/guiaparcial_psic_clinica/"
+     class="footer-btn"
+     target="_blank">
+    📚 Guía general de Psic. Clínica
+  </a>
+
+  <div style="margin-top:16px;">
+    © <span id="footerYear"></span> A. A. DURAND. Todos los derechos reservados.
+  </div>
+</footer>
+</body>
+</html>
